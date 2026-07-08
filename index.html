@@ -46,7 +46,7 @@ button{font-family:inherit;cursor:pointer}
 .pl-inner{text-align:center;color:#fff}
 .pl-rede{font-family:'Sora';letter-spacing:.85em;font-size:.8rem;color:var(--grey-l);overflow:hidden}
 .pl-rede span{display:inline-block;transform:translateY(120%)}
-.pl-word{font-family:'Sora';font-weight:800;font-size:clamp(3rem,10vw,6rem);letter-spacing:.06em;line-height:1;display:flex;overflow:hidden}
+.pl-word{font-family:'Sora';font-weight:800;font-size:clamp(3rem,10vw,6rem);letter-spacing:.06em;line-height:1;display:flex;justify-content:center;overflow:hidden}
 .pl-word span{display:inline-block;transform:translateY(115%)}
 .pl-count{margin-top:20px;font-size:.8rem;letter-spacing:.4em;color:var(--grey-l)}
 .pl-bar{width:min(300px,60vw);height:1.5px;background:rgba(255,255,255,.15);margin:14px auto 0;overflow:hidden}
@@ -172,7 +172,7 @@ section{position:relative}
 .chapter .visual{position:relative;display:grid;place-items:center;min-height:380px}
 .chapter .visual .plate{width:min(420px,80vw);aspect-ratio:1/1.05;border-radius:34px;position:relative;display:grid;place-items:center;overflow:hidden}
 .chapter .visual .plate .wm{font-family:'Sora';font-weight:800;text-align:center;line-height:1}
-.chapter .visual .orbit{position:absolute;width:118%;height:118%;border-radius:50%;border:1px dashed;opacity:.25;animation:spin 44s linear infinite}
+.chapter .visual .orbit{position:absolute;width:min(495px,94vw);aspect-ratio:1/1.05;border-radius:50%;border:1px dashed;opacity:.25;animation:spin 44s linear infinite;pointer-events:none}
 @keyframes spin{to{transform:rotate(360deg)}}
 /* chapter 1 — luferlab */
 .ch-lab{background:#F7FBFA;color:var(--ink)}
