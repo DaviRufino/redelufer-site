@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LuferLab — Medicina do Trabalho e Diagnósticos | Rede Lufer</title>
+<meta name="description" content="LuferLab, divisão da Rede Lufer: medicina ocupacional, exames laboratoriais e diagnósticos em Maceió desde 2001. Especialistas em eSocial.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --blue:#2870AD;
+  --blue-deep:#1E5A8C;
+  --teal:#4EBDAC;
+  --blue-ink:#063A57;
+  --navy:#0A2E45;
+  --ink:#10293A;
+  --muted:#5B7286;
+  --bg:#F6FAFD;
+  --bg2:#EDF5FB;
+  --white:#FFFFFF;
+  --green:#0B8A4B;
+  --line:rgba(10,46,69,.09);
+  --shadow:0 20px 60px -20px rgba(6,58,87,.18);
+  --r-lg:28px;
+  --r-md:18px;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:auto}
+html.lenis-like{scroll-behavior:auto}
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  line-height:1.6;
+}
+::selection{background:var(--blue);color:#fff}
+h1,h2,h3,h4{font-family:'Sora',sans-serif;line-height:1.12;color:var(--navy);font-weight:700}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+.container{width:min(1220px,92vw);margin-inline:auto}
+
+/* ============ PRELOADER ============ */
+#preloader{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;background:var(--white)}
+#preloader .pl-inner{text-align:center}
+#preloader .pl-logo{font-family:'Sora';font-weight:800;font-size:clamp(2.4rem,6vw,4rem);letter-spacing:.04em;color:var(--navy);display:flex;gap:.02em;justify-content:center;overflow:hidden}
+#preloader .pl-logo span{display:inline-block;transform:translateY(110%)}
+#preloader .pl-logo .dot{color:var(--blue)}
+#preloader .pl-count{margin-top:14px;font-size:.85rem;letter-spacing:.35em;color:var(--muted);font-weight:500}
+#preloader .pl-bar{width:min(280px,60vw);height:2px;background:var(--line);margin:18px auto 0;border-radius:2px;overflow:hidden}
+#preloader .pl-bar i{display:block;height:100%;width:0%;background:var(--blue)}
+.curtain{position:fixed;inset:0;z-index:1900;pointer-events:none;display:flex}
+.curtain div{flex:1;background:var(--blue);transform:scaleY(0);transform-origin:top}
+
+/* ============ CURSOR ============ */
+.cursor-dot,.cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:1800;border-radius:50%;transform:translate(-50%,-50%)}
+.cursor-dot{width:8px;height:8px;background:var(--blue)}
+.cursor-ring{width:38px;height:38px;border:1.5px solid rgba(19,175,240,.55);transition:width .3s var(--ease),height .3s var(--ease),background .3s,border .3s}
+.cursor-ring.is-hover{width:64px;height:64px;background:rgba(19,175,240,.08);border-color:rgba(19,175,240,.9)}
+@media (hover:none){.cursor-dot,.cursor-ring{display:none}}
+
+/* ============ PROGRESS ============ */
+#scrollbar-progress{position:fixed;top:0;left:0;height:3px;width:100%;z-index:1700;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--blue),var(--blue-deep))}
+
+/* ============ HEADER ============ */
+header{position:fixed;top:0;left:0;right:0;z-index:1000;transition:transform .5s var(--ease)}
+header .head-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  width:min(1320px,94vw);margin:18px auto 0;padding:14px 26px;
+  border-radius:999px;background:rgba(255,255,255,.72);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,.7);
+  box-shadow:0 10px 40px -18px rgba(6,58,87,.25);
+}
+header.hidden{transform:translateY(-120%)}
+.logo{font-family:'Sora';font-weight:700;font-size:1.35rem;color:var(--teal);letter-spacing:.01em;display:flex;align-items:center;gap:10px;text-transform:lowercase}
+.logo .dot{color:var(--blue)!important}
+.logo .mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--blue),var(--blue-deep));display:grid;place-items:center;color:#fff;flex:none}
+.logo .mark svg{width:18px;height:18px}
+.logo .dot{color:var(--blue)}
+nav.desktop{display:flex;gap:34px}
+nav.desktop a{font-size:.92rem;font-weight:500;color:var(--navy);position:relative;padding:4px 0}
+nav.desktop a::after{content:'';position:absolute;left:0;bottom:-2px;height:2px;width:100%;background:var(--blue);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
+nav.desktop a:hover::after{transform:scaleX(1);transform-origin:left}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:14px 30px;border-radius:999px;border:none;
+  font-family:'Sora';font-weight:600;font-size:.95rem;
+  position:relative;overflow:hidden;isolation:isolate;
+  transition:color .4s var(--ease), box-shadow .4s var(--ease), transform .3s var(--ease);
+}
+.btn svg{width:16px;height:16px;transition:transform .4s var(--ease)}
+.btn:hover svg{transform:translateX(5px)}
+.btn::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.btn:hover::before{transform:scaleX(1);transform-origin:left}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 12px 30px -10px rgba(19,175,240,.55)}
+.btn-primary::before{background:var(--navy)}
+.btn-ghost{background:transparent;color:var(--navy);border:1.5px solid var(--line)}
+.btn-ghost::before{background:var(--navy)}
+.btn-ghost:hover{color:#fff;border-color:var(--navy)}
+.btn-white{background:#fff;color:var(--navy)}
+.btn-white::before{background:var(--navy)}
+.btn-white:hover{color:#fff}
+header .btn{padding:11px 24px;font-size:.88rem}
+.burger{display:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:#fff;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.burger span{width:18px;height:2px;background:var(--navy);transition:.35s var(--ease)}
+.burger.open span:first-child{transform:translateY(3.5px) rotate(45deg)}
+.burger.open span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+
+/* mobile menu */
+#mobile-menu{position:fixed;inset:0;z-index:990;background:var(--navy);display:flex;flex-direction:column;justify-content:center;padding:0 8vw;clip-path:circle(0% at calc(100% - 60px) 48px);transition:clip-path .8s var(--ease);}
+#mobile-menu.open{clip-path:circle(150% at calc(100% - 60px) 48px)}
+#mobile-menu a{font-family:'Sora';font-weight:700;font-size:clamp(1.8rem,7vw,3rem);color:#fff;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08);opacity:0;transform:translateY(30px)}
+#mobile-menu a em{font-style:normal;color:var(--blue);font-size:.55em;margin-right:14px;font-weight:400}
+
+/* ============ HERO ============ */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:150px 0 90px}
+#hero-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero::before{content:'';position:absolute;inset:0;z-index:1;background:radial-gradient(1200px 600px at 15% 20%,rgba(255,255,255,.9),transparent 60%),radial-gradient(900px 500px at 90% 90%,rgba(19,175,240,.10),transparent 60%);pointer-events:none}
+.hero .container{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;padding:9px 18px;border-radius:999px;background:rgba(19,175,240,.1);border:1px solid rgba(19,175,240,.25);color:var(--blue-deep);font-weight:600;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
+.eyebrow .pulse{width:8px;height:8px;border-radius:50%;background:var(--green);position:relative}
+.eyebrow .pulse::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:1.5px solid var(--green);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{transform:scale(.5);opacity:1}100%{transform:scale(1.6);opacity:0}}
+.hero h1{font-size:clamp(2.6rem,5.6vw,4.6rem);font-weight:800;letter-spacing:-.02em;margin:26px 0 24px}
+.hero h1 .accent{color:var(--blue);position:relative;white-space:nowrap}
+.hero h1 .accent svg{position:absolute;left:0;bottom:-.12em;width:100%;height:.28em;overflow:visible}
+.hero h1 .accent svg path{fill:none;stroke:var(--blue);stroke-width:7;stroke-linecap:round;opacity:.35}
+.hero p.lead{font-size:1.12rem;color:var(--muted);max-width:520px;font-weight:300}
+.hero .cta-row{display:flex;gap:16px;margin-top:38px;flex-wrap:wrap}
+.hero .trust{display:flex;align-items:center;gap:14px;margin-top:44px;color:var(--muted);font-size:.88rem}
+.hero .trust .avatars{display:flex}
+.hero .trust .avatars i{width:38px;height:38px;border-radius:50%;border:2.5px solid var(--bg);margin-left:-10px;background:linear-gradient(135deg,#bfe6f9,#13AFF0);display:grid;place-items:center;color:#fff;font-style:normal;font-family:'Sora';font-size:.7rem;font-weight:700}
+.hero .trust .avatars i:first-child{margin-left:0}
+/* hero visual card stack */
+.hero-visual{position:relative;height:520px}
+.h-card{position:absolute;background:rgba(255,255,255,.85);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.9);border-radius:var(--r-md);box-shadow:var(--shadow);padding:20px 22px;will-change:transform}
+.h-card .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;margin-bottom:12px}
+.h-card .ic svg{width:22px;height:22px}
+.h-card h4{font-size:.98rem;margin-bottom:4px}
+.h-card p{font-size:.8rem;color:var(--muted)}
+.h-card.c1{top:6%;left:4%;width:250px}
+.h-card.c1 .ic{background:rgba(19,175,240,.12);color:var(--blue-deep)}
+.h-card.c2{top:38%;right:0;width:265px}
+.h-card.c2 .ic{background:rgba(11,138,75,.1);color:var(--green)}
+.h-card.c3{bottom:4%;left:12%;width:245px}
+.h-card.c3 .ic{background:rgba(6,58,87,.08);color:var(--navy)}
+.h-ring{position:absolute;top:50%;left:50%;width:420px;height:420px;transform:translate(-50%,-50%);border-radius:50%;border:1.5px dashed rgba(19,175,240,.4);animation:spin 40s linear infinite}
+.h-ring::after{content:'';position:absolute;top:-7px;left:50%;width:14px;height:14px;border-radius:50%;background:var(--blue)}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.scroll-hint{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--muted);font-size:.72rem;letter-spacing:.3em;text-transform:uppercase}
+.scroll-hint .wheel{width:24px;height:38px;border-radius:14px;border:1.5px solid var(--muted);position:relative}
+.scroll-hint .wheel::after{content:'';position:absolute;top:7px;left:50%;width:4px;height:8px;margin-left:-2px;border-radius:4px;background:var(--blue);animation:wheel 1.8s infinite}
+@keyframes wheel{0%{transform:translateY(0);opacity:1}70%{transform:translateY(12px);opacity:0}100%{opacity:0}}
+
+/* ============ MARQUEE ============ */
+.marquee{background:var(--navy);color:#fff;padding:22px 0;overflow:hidden;position:relative;z-index:3}
+.marquee .track{display:flex;gap:0;width:max-content;will-change:transform}
+.marquee span{font-family:'Sora';font-weight:600;font-size:1rem;letter-spacing:.12em;text-transform:uppercase;padding:0 34px;display:flex;align-items:center;gap:34px;white-space:nowrap}
+.marquee span::after{content:'✚';color:var(--blue);font-size:.9em}
+
+/* ============ SECTION SHELL ============ */
+section{position:relative}
+.section-pad{padding:120px 0}
+.sec-head{max-width:680px;margin-bottom:70px}
+.sec-head.center{margin-inline:auto;text-align:center}
+.sec-label{display:inline-flex;align-items:center;gap:12px;color:var(--blue-deep);font-weight:600;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;margin-bottom:18px}
+.sec-label::before{content:'';width:34px;height:1.5px;background:var(--blue)}
+.sec-head.center .sec-label::after{content:'';width:34px;height:1.5px;background:var(--blue)}
+.sec-title{font-size:clamp(2rem,4vw,3.1rem);letter-spacing:-.015em;font-weight:800}
+.sec-title .accent{color:var(--blue)}
+.sec-sub{margin-top:18px;color:var(--muted);font-size:1.05rem;font-weight:300}
+
+/* reveal helpers */
+.reveal-line{overflow:hidden;display:block}
+.reveal-line>span{display:block;transform:translateY(110%)}
+
+/* ============ ABOUT ============ */
+.about{background:var(--white)}
+.about .grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about-visual{position:relative}
+.about-visual .frame{border-radius:var(--r-lg);overflow:hidden;aspect-ratio:4/4.6;position:relative;background:linear-gradient(160deg,#dff2fc,#b7e3f9)}
+.about-visual .frame .inner{position:absolute;inset:0;display:grid;place-items:center}
+.about-visual .frame svg{width:62%;height:auto;opacity:.9}
+.badge-float{position:absolute;bottom:28px;right:-28px;background:#fff;border-radius:var(--r-md);box-shadow:var(--shadow);padding:20px 26px;display:flex;align-items:center;gap:16px;border:1px solid var(--line)}
+.badge-float .num{font-family:'Sora';font-weight:800;font-size:2.2rem;color:var(--blue)}
+.badge-float small{color:var(--muted);font-size:.8rem;line-height:1.4;display:block;max-width:120px}
+.exp-chip{position:absolute;top:26px;left:-26px;background:var(--navy);color:#fff;padding:16px 22px;border-radius:var(--r-md);font-family:'Sora';font-size:.85rem;box-shadow:var(--shadow)}
+.exp-chip strong{color:var(--blue);display:block;font-size:1.3rem}
+.about .checks{margin-top:30px;display:grid;gap:14px}
+.about .checks li{list-style:none;display:flex;gap:14px;align-items:flex-start;color:var(--ink);font-size:.98rem}
+.about .checks .ck{flex:none;width:24px;height:24px;border-radius:8px;background:rgba(19,175,240,.12);display:grid;place-items:center;color:var(--blue-deep);margin-top:2px}
+.about .checks .ck svg{width:13px;height:13px}
+.signature{margin-top:36px;display:flex;align-items:center;gap:18px;padding-top:28px;border-top:1px solid var(--line)}
+.signature .avatar{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--blue-deep));display:grid;place-items:center;color:#fff;font-family:'Sora';font-weight:700}
+.signature b{display:block;font-family:'Sora';color:var(--navy)}
+.signature small{color:var(--muted)}
+
+/* ============ FEATURES ============ */
+.features{background:var(--bg)}
+.features .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.f-card{background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);padding:38px 30px;position:relative;overflow:hidden;transition:transform .45s var(--ease),box-shadow .45s var(--ease);will-change:transform}
+.f-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--blue-deep));transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.f-card:hover{transform:translateY(-10px);box-shadow:var(--shadow)}
+.f-card:hover::before{transform:scaleX(1)}
+.f-card .ic{width:60px;height:60px;border-radius:18px;background:rgba(19,175,240,.1);display:grid;place-items:center;color:var(--blue-deep);margin-bottom:24px;transition:.45s var(--ease)}
+.f-card:hover .ic{background:var(--blue);color:#fff;transform:rotate(-6deg) scale(1.06)}
+.f-card .ic svg{width:28px;height:28px}
+.f-card h3{font-size:1.15rem;margin-bottom:12px}
+.f-card p{font-size:.9rem;color:var(--muted)}
+.f-card .idx{position:absolute;top:26px;right:26px;font-family:'Sora';font-weight:800;font-size:.85rem;color:rgba(10,46,69,.15)}
+
+/* ============ SERVICES (horizontal) ============ */
+.services{background:var(--white);overflow:hidden}
+.services .pin-wrap{padding:120px 0 90px}
+.services-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;width:min(1220px,92vw);margin:0 auto 56px}
+.services-track{display:flex;gap:22px;padding-left:calc((100vw - min(1220px,92vw))/2);will-change:transform;width:max-content}
+.s-card{flex:none;width:300px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r-lg);padding:34px 28px;display:flex;flex-direction:column;min-height:320px;position:relative;overflow:hidden;transition:background .4s var(--ease)}
+.s-card::after{content:'';position:absolute;bottom:-60px;right:-60px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(19,175,240,.16),transparent 70%);transition:transform .5s var(--ease)}
+.s-card:hover::after{transform:scale(1.8)}
+.s-card:hover{background:#fff}
+.s-card .num{font-family:'Sora';font-weight:800;color:rgba(19,175,240,.35);font-size:.9rem;letter-spacing:.1em}
+.s-card .ic{margin:22px 0 18px;width:54px;height:54px;border-radius:16px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:var(--blue-deep);transition:.4s var(--ease)}
+.s-card:hover .ic{background:var(--blue);color:#fff;border-color:var(--blue)}
+.s-card .ic svg{width:26px;height:26px}
+.s-card h3{font-size:1.12rem;margin-bottom:10px}
+.s-card p{font-size:.86rem;color:var(--muted);flex:1}
+.s-card .go{margin-top:18px;display:inline-flex;align-items:center;gap:8px;font-size:.82rem;font-weight:600;color:var(--blue-deep)}
+.s-card .go svg{width:14px;height:14px;transition:transform .35s var(--ease)}
+.s-card:hover .go svg{transform:translateX(5px)}
+.services-progress{width:min(1220px,92vw);margin:48px auto 0;height:3px;background:var(--line);border-radius:3px;overflow:hidden}
+.services-progress i{display:block;height:100%;width:0;background:var(--blue)}
+.drag-hint{font-size:.78rem;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:12px}
+.drag-hint svg{width:30px;height:12px}
+
+/* ============ ESOCIAL ============ */
+.esocial{background:linear-gradient(140deg,var(--navy) 0%,#0E3E5C 60%,#0A5B84 100%);color:#fff;overflow:hidden}
+.esocial::before{content:'';position:absolute;top:-160px;right:-160px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(19,175,240,.25),transparent 65%)}
+.esocial .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:80px;align-items:center;position:relative;z-index:1}
+.esocial .sec-label{color:#7DD6FA}
+.esocial .sec-label::before{background:#7DD6FA}
+.esocial .sec-title{color:#fff}
+.esocial p.body{color:rgba(255,255,255,.78);margin-top:20px;font-weight:300}
+.es-list{margin-top:34px;display:grid;gap:16px}
+.es-item{display:flex;gap:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--r-md);padding:20px 22px;backdrop-filter:blur(6px);transition:.4s var(--ease)}
+.es-item:hover{background:rgba(255,255,255,.11);transform:translateX(8px)}
+.es-item .n{flex:none;width:34px;height:34px;border-radius:10px;background:var(--blue);display:grid;place-items:center;font-family:'Sora';font-weight:700;font-size:.85rem}
+.es-item p{font-size:.92rem;color:rgba(255,255,255,.85)}
+.es-visual{position:relative;display:grid;place-items:center}
+.es-visual .core{width:min(320px,70vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(125,214,250,.35),rgba(19,175,240,.08) 60%);border:1px solid rgba(125,214,250,.3);display:grid;place-items:center;position:relative}
+.es-visual .core h3{font-family:'Sora';font-size:2.2rem;color:#fff;font-weight:800}
+.es-visual .core h3 small{display:block;font-size:.75rem;font-weight:400;letter-spacing:.3em;color:#7DD6FA;text-align:center;margin-top:6px}
+.es-orbit{position:absolute;inset:-46px;border-radius:50%;border:1px dashed rgba(125,214,250,.35);animation:spin 30s linear infinite}
+.es-orbit .sat{position:absolute;top:-16px;left:50%;transform:translateX(-50%);background:#fff;color:var(--navy);font-size:.7rem;font-weight:600;padding:8px 14px;border-radius:999px;white-space:nowrap;animation:spin 30s linear infinite reverse}
+.es-orbit.o2{inset:-96px;animation-duration:46s;animation-direction:reverse}
+.es-orbit.o2 .sat{animation-duration:46s;animation-direction:normal;background:var(--blue);color:#fff}
+
+/* ============ STATS ============ */
+.stats{background:var(--white)}
+.stats .row{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.stat{border:1px solid var(--line);border-radius:var(--r-lg);padding:48px 40px;text-align:center;position:relative;overflow:hidden;background:var(--bg)}
+.stat .big{font-family:'Sora';font-weight:800;font-size:clamp(3rem,6vw,4.4rem);color:var(--navy);letter-spacing:-.02em;line-height:1}
+.stat .big em{font-style:normal;color:var(--blue)}
+.stat p{margin-top:12px;color:var(--muted);font-size:.95rem}
+.stat::after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--blue),var(--blue-deep));transform:scaleX(0);transition:transform .8s var(--ease)}
+.stat.on::after{transform:scaleX(1)}
+
+/* ============ TESTIMONIALS ============ */
+.testimonials{background:var(--bg2)}
+.t-stage{position:relative;max-width:820px;margin-inline:auto;text-align:center;min-height:300px}
+.t-slide{position:absolute;inset:0;opacity:0;visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:0 4vw}
+.t-slide.active{position:relative;visibility:visible}
+.t-slide .quote-mark{font-family:'Sora';font-size:4.5rem;line-height:0;color:var(--blue);height:26px}
+.t-slide blockquote{font-family:'Sora';font-weight:500;font-size:clamp(1.25rem,2.6vw,1.75rem);color:var(--navy);line-height:1.45}
+.t-slide .who{display:flex;align-items:center;gap:14px}
+.t-slide .who .av{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--navy));display:grid;place-items:center;color:#fff;font-family:'Sora';font-weight:700;font-size:.85rem}
+.t-slide .who b{display:block;font-family:'Sora';font-size:.95rem;color:var(--navy);text-align:left}
+.t-slide .who small{color:var(--muted)}
+.t-nav{display:flex;justify-content:center;gap:12px;margin-top:44px}
+.t-dot{width:38px;height:4px;border-radius:4px;background:rgba(10,46,69,.15);border:none;position:relative;overflow:hidden}
+.t-dot i{position:absolute;inset:0;background:var(--blue);transform:scaleX(0);transform-origin:left;display:block}
+
+/* ============ CTA / FORM ============ */
+.cta{background:var(--white)}
+.cta .panel{background:linear-gradient(135deg,var(--blue) 0%,var(--blue-deep) 100%);border-radius:calc(var(--r-lg) + 8px);padding:clamp(40px,6vw,80px);display:grid;grid-template-columns:1fr 1fr;gap:60px;color:#fff;position:relative;overflow:hidden}
+.cta .panel::before{content:'';position:absolute;top:-120px;right:-120px;width:420px;height:420px;border-radius:50%;background:rgba(255,255,255,.12)}
+.cta .panel::after{content:'';position:absolute;bottom:-160px;left:32%;width:340px;height:340px;border-radius:50%;background:rgba(6,58,87,.18)}
+.cta h2{color:#fff;font-size:clamp(1.9rem,3.6vw,2.8rem);letter-spacing:-.015em;position:relative;z-index:1}
+.cta p{color:rgba(255,255,255,.85);margin-top:18px;position:relative;z-index:1;font-weight:300}
+.cta .perks{margin-top:30px;display:grid;gap:12px;position:relative;z-index:1}
+.cta .perks li{list-style:none;display:flex;gap:12px;font-size:.94rem;align-items:center}
+.cta .perks svg{width:18px;height:18px;flex:none}
+.cta form{position:relative;z-index:1;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(10px);border-radius:var(--r-lg);padding:34px;display:grid;gap:18px}
+.field{position:relative}
+.field input,.field textarea{width:100%;background:rgba(255,255,255,.92);border:1.5px solid transparent;border-radius:14px;padding:11px 18px;padding-top:24px;font-family:'Inter';font-size:.95rem;color:var(--ink);outline:none;transition:.3s;resize:none}
+.field label{position:absolute;left:18px;top:18px;font-size:.9rem;color:var(--muted);pointer-events:none;transition:.3s var(--ease)}
+.field input:focus,.field textarea:focus{border-color:var(--navy)}
+.field input:focus+label,.field input:not(:placeholder-shown)+label,
+.field textarea:focus+label,.field textarea:not(:placeholder-shown)+label{top:7px;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-deep)}
+.cta form .btn{justify-content:center}
+.form-note{font-size:.75rem;color:rgba(255,255,255,.75);text-align:center}
+
+/* ============ CONTACT ============ */
+.contact{background:var(--bg)}
+.contact .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.c-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:36px 32px;transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+.c-card:hover{transform:translateY(-8px);box-shadow:var(--shadow)}
+.c-card .ic{width:52px;height:52px;border-radius:16px;background:rgba(19,175,240,.1);color:var(--blue-deep);display:grid;place-items:center;margin-bottom:22px}
+.c-card .ic svg{width:24px;height:24px}
+.c-card h3{font-size:1.05rem;margin-bottom:14px}
+.c-card p,.c-card a{color:var(--muted);font-size:.92rem;display:block;line-height:1.8}
+.c-card a:hover{color:var(--blue-deep)}
+.hours-table{width:100%;font-size:.92rem;border-collapse:collapse}
+.hours-table td{padding:7px 0;color:var(--muted)}
+.hours-table td:last-child{text-align:right;color:var(--ink);font-weight:500}
+.hours-table tr{border-bottom:1px dashed var(--line)}
+.hours-table tr:last-child{border:none}
+.hours-table .closed{color:#C33}
+
+/* ============ FOOTER ============ */
+footer{background:var(--navy);color:rgba(255,255,255,.75);overflow:hidden;position:relative}
+footer .top{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:60px;padding:90px 0 60px}
+footer h4{color:#fff;font-size:.95rem;margin-bottom:22px;letter-spacing:.06em}
+footer .logo{color:#fff}
+footer p.about-f{margin-top:20px;font-size:.9rem;max-width:340px;font-weight:300}
+footer ul{list-style:none;display:grid;gap:12px;font-size:.9rem}
+footer ul a{transition:color .3s,padding-left .3s var(--ease)}
+footer ul a:hover{color:var(--blue);padding-left:6px}
+.socials{display:flex;gap:12px;margin-top:26px}
+.socials a{width:42px;height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.18);display:grid;place-items:center;transition:.35s var(--ease)}
+.socials a:hover{background:var(--blue);border-color:var(--blue);transform:translateY(-4px)}
+.socials svg{width:18px;height:18px;fill:#fff}
+footer .mega{font-family:'Sora';font-weight:800;font-size:clamp(4rem,14vw,12rem);line-height:.9;text-align:center;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.14);letter-spacing:.02em;user-select:none;padding-bottom:20px}
+footer .bottom{border-top:1px solid rgba(255,255,255,.1);padding:26px 0;display:flex;justify-content:space-between;gap:14px;font-size:.8rem;flex-wrap:wrap}
+
+/* ============ WHATSAPP FLOAT ============ */
+.wa-float{position:fixed;bottom:26px;right:26px;z-index:950;width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 14px 34px -8px rgba(37,211,102,.6);transition:transform .35s var(--ease)}
+.wa-float:hover{transform:scale(1.1) rotate(8deg)}
+.wa-float svg{width:30px;height:30px;fill:#fff}
+.wa-float::after{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid #25D366;animation:pulse 2s infinite}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:1024px){
+  nav.desktop,header .btn{display:none}
+  .burger{display:flex}
+  .hero .container{grid-template-columns:1fr;gap:40px}
+  .hero-visual{height:420px;max-width:520px}
+  .features .cards{grid-template-columns:repeat(2,1fr)}
+  .about .grid,.esocial .grid,.cta .panel{grid-template-columns:1fr;gap:50px}
+  .contact .grid,.stats .row{grid-template-columns:1fr;max-width:560px;margin-inline:auto}
+  footer .top{grid-template-columns:1fr;gap:44px}
+  .services-track{overflow-x:auto;padding:4px calc((100vw - min(1220px,92vw))/2) 24px;width:auto;scroll-snap-type:x mandatory}
+  .services-track::-webkit-scrollbar{display:none}
+  .s-card{scroll-snap-align:start}
+  .services-progress{display:none}
+  .badge-float{right:0}
+  .exp-chip{left:0}
+}
+@media (max-width:600px){
+  .features .cards{grid-template-columns:1fr}
+  .section-pad{padding:80px 0}
+  .hero{padding-top:130px}
+  .h-card.c2{right:-4%}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div id="preloader">
+  <div class="pl-inner">
+    <div class="pl-logo" aria-label="LuferLab" style="text-transform:lowercase">
+      <span>l</span><span>u</span><span>f</span><span>e</span><span>r</span><span class="dot">l</span><span class="dot">a</span><span class="dot">b</span>
+    </div>
+    <div class="pl-bar"><i></i></div>
+    <div class="pl-count">0%</div>
+  </div>
+</div>
+<div class="curtain"><div></div><div></div><div></div><div></div><div></div></div>
+
+<!-- CURSOR -->
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+<div id="scrollbar-progress"></div>
+
+<!-- HEADER -->
+<header id="site-header">
+  <div class="head-inner">
+    <a href="#inicio" class="logo" data-hover>
+      <span class="mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg>
+      </span>
+      lufer<span class="dot">lab</span>
+    </a>
+    <nav class="desktop">
+      <a href="#inicio" data-hover>Início</a>
+      <a href="#sobre" data-hover>Sobre</a>
+      <a href="#diferenciais" data-hover>Diferenciais</a>
+      <a href="#servicos" data-hover>Serviços</a>
+      <a href="#esocial" data-hover>eSocial</a>
+      <a href="#contato" data-hover>Contato</a>
+      <a href="/" data-hover style="color:var(--blue-deep);font-weight:600">Rede Lufer ↗</a>
+    </nav>
+    <a href="#orcamento" class="btn btn-primary" data-hover data-magnetic>
+      Solicitar orçamento
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+    </a>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<div id="mobile-menu">
+  <a href="#inicio"><em>01</em>Início</a>
+  <a href="#sobre"><em>02</em>Sobre</a>
+  <a href="#diferenciais"><em>03</em>Diferenciais</a>
+  <a href="#servicos"><em>04</em>Serviços</a>
+  <a href="#esocial"><em>05</em>eSocial</a>
+  <a href="#orcamento"><em>06</em>Orçamento</a>
+</div>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="inicio">
+  <canvas id="hero-canvas"></canvas>
+  <div class="container">
+    <div class="hero-copy">
+      <span class="eyebrow" data-fade><i class="pulse"></i> Maceió · AL — desde 2001</span>
+      <h1 id="hero-title">
+        Medicina do trabalho <span class="accent">completa<svg viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M3 15 Q 60 4 100 10 T 197 8"/></svg></span> e eficaz para sua empresa
+      </h1>
+      <p class="lead" data-fade>Prevenimos acidentes e doenças ocupacionais com um compromisso real: a qualidade de vida dos seus colaboradores e a conformidade total da sua empresa.</p>
+      <div class="cta-row" data-fade>
+        <a href="#orcamento" class="btn btn-primary" data-hover data-magnetic>
+          Solicitar orçamento
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </a>
+        <a href="#servicos" class="btn btn-ghost" data-hover data-magnetic>Conhecer serviços</a>
+      </div>
+      <div class="trust" data-fade>
+        <div class="avatars"><i>D</i><i>R</i><i>E</i><i>+</i></div>
+        Empresas de todos os portes confiam na Lufer
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="h-ring"></div>
+      <div class="h-card c1" data-float="1">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-3 0v4m-5 0h10l1 14H5L6 7Z"/><path d="M9 13h6M12 10v6"/></svg></div>
+        <h4>Exames ocupacionais</h4>
+        <p>Admissional, periódico, demissional e mais</p>
+      </div>
+      <div class="h-card c2" data-float="2">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+        <h4>Especialistas em eSocial</h4>
+        <p>Sua empresa 100% em conformidade</p>
+      </div>
+      <div class="h-card c3" data-float="3">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h2l2-9 3 13 3-17 3 13 2-6h3"/></svg></div>
+        <h4>Clínica móvel</h4>
+        <p>Atendimento no local de trabalho</p>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint"><div class="wheel"></div>role</div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="track" id="marquee-track">
+    <span>Medicina do Trabalho</span><span>Segurança do Trabalho</span><span>Exames Laboratoriais</span><span>eSocial</span><span>Clínica Móvel</span><span>Laudos e Perícias</span><span>Treinamentos</span>
+  </div>
+</div>
+
+<!-- ============ ABOUT ============ -->
+<section class="about section-pad" id="sobre">
+  <div class="container grid">
+    <div class="about-visual" data-parallax>
+      <div class="exp-chip" data-float="2"><strong>25</strong>anos de mercado</div>
+      <div class="frame">
+        <div class="inner">
+          <svg viewBox="0 0 200 200" fill="none">
+            <circle cx="100" cy="100" r="78" stroke="#0A2E45" stroke-width="1.5" opacity=".25"/>
+            <circle cx="100" cy="100" r="58" stroke="#13AFF0" stroke-width="1.5" opacity=".5" stroke-dasharray="4 6"/>
+            <path d="M88 62h24v26h26v24h-26v26H88v-26H62V88h26V62Z" fill="#13AFF0" opacity=".9"/>
+            <path d="M60 150c14-10 26-4 40-12s26 2 40-6" stroke="#0A2E45" stroke-width="2.5" stroke-linecap="round" opacity=".6"/>
+          </svg>
+        </div>
+      </div>
+      <div class="badge-float" data-float="1">
+        <span class="num">20%</span>
+        <small>de desconto com o Cartão Fidelidade Lufer</small>
+      </div>
+    </div>
+    <div>
+      <span class="sec-label" data-fade>Bem-vindo à Lufer</span>
+      <h2 class="sec-title" data-title>Uma clínica <span class="accent">completa</span>, para cuidar de você e de seus colaboradores</h2>
+      <p class="sec-sub" data-fade>Somos especializados em Engenharia de Segurança e Medicina Ocupacional, atendendo às Normas do Ministério do Trabalho — Lei N° 6.514/1977 e Portaria 3.214/1978 — para empresas de pequeno, médio e grande porte.</p>
+      <ul class="checks">
+        <li data-fade><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Agilidade em emissões de laudos, treinamentos, cursos e perícias</li>
+        <li data-fade><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Todas as documentações exigidas pela legislação, sem penalidades</li>
+        <li data-fade><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Assessoria técnica com qualidade e eficácia em diversos segmentos</li>
+      </ul>
+      <div class="signature" data-fade>
+        <div class="avatar">ME</div>
+        <div>
+          <b>Drª Maria Eliza Ignácio</b>
+          <small>Responsável técnica · CRM-AL 7180</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<section class="features section-pad" id="diferenciais">
+  <div class="container">
+    <div class="sec-head center">
+      <span class="sec-label" data-fade>Por que a Lufer</span>
+      <h2 class="sec-title" data-title>Diferenciais que <span class="accent">cuidam</span> de quem trabalha</h2>
+    </div>
+    <div class="cards">
+      <div class="f-card" data-stagger data-tilt>
+        <span class="idx">01</span>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.4"/><path d="M3.5 20c.6-3.4 2.9-5 5.5-5s4.9 1.6 5.5 5"/><circle cx="17" cy="9.5" r="2.6"/><path d="M15.5 15.3c2.9-.4 4.8 1.2 5.2 4"/></svg></div>
+        <h3>Equipe médica qualificada</h3>
+        <p>Corpo técnico especializado e experiente — eficiência com excelência e respeito a cada cliente.</p>
+      </div>
+      <div class="f-card" data-stagger data-tilt>
+        <span class="idx">02</span>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h4M11 3v5.5M7 21h10M8.5 21c-3.2-2-3.4-5.9-1-8.5L11 8.5h0l3.5 4c2.4 2.6 2.2 6.5-1 8.5"/><path d="M8 16.5h7.5"/></svg></div>
+        <h3>Equipamentos modernos</h3>
+        <p>Tecnologia que atende às normas vigentes e melhoria contínua na gestão de SST — resultados mais confiáveis.</p>
+      </div>
+      <div class="f-card" data-stagger data-tilt>
+        <span class="idx">03</span>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16V8a1 1 0 0 1 1-1h11v9M14 10h4l3 3v3h-2.5M2 16h1.5m5 0h6"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/><path d="M7 10.5h3M8.5 9v3"/></svg></div>
+        <h3>Clínica móvel</h3>
+        <p>Atendemos empresas parceiras no local, reduzindo o tempo de ausência do colaborador no posto de trabalho.</p>
+      </div>
+      <div class="f-card" data-stagger data-tilt>
+        <span class="idx">04</span>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-9.3-9C1.2 8 3.2 4.5 6.7 4.5c2.2 0 3.9 1.3 5.3 3 1.4-1.7 3.1-3 5.3-3 3.5 0 5.5 3.5 4 7-1.8 4.4-9.3 9-9.3 9Z"/></svg></div>
+        <h3>Atendimento humanizado</h3>
+        <p>Tratamento individualizado, com empatia e disponibilidade para entender as necessidades de cada pessoa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="services" id="servicos">
+  <div class="pin-wrap">
+    <div class="services-head">
+      <div>
+        <span class="sec-label" data-fade>Serviços</span>
+        <h2 class="sec-title" data-title>Solução <span class="accent">completa</span> para você e sua empresa</h2>
+      </div>
+      <div class="drag-hint">
+        <svg viewBox="0 0 40 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 6h34m0 0-4-4m4 4-4 4"/></svg>
+        role para explorar
+      </div>
+    </div>
+    <div class="services-track" id="services-track"></div>
+    <div class="services-progress"><i id="services-bar"></i></div>
+  </div>
+</section>
+
+<!-- ============ ESOCIAL ============ -->
+<section class="esocial section-pad" id="esocial">
+  <div class="container grid">
+    <div>
+      <span class="sec-label" data-fade>Conformidade</span>
+      <h2 class="sec-title" data-title>Somos especialistas no eSocial</h2>
+      <p class="body" data-fade>O eSocial é o sistema do Governo Federal que centraliza o envio de dados de todos os funcionários. A Lufer está preparada para auxiliar sua empresa — todos os nossos clientes já são atendidos no padrão exigido pelo sistema.</p>
+      <div class="es-list">
+        <div class="es-item" data-stagger><span class="n">1</span><p>O eSocial não altera a legislação: centraliza informações e agiliza a fiscalização.</p></div>
+        <div class="es-item" data-stagger><span class="n">2</span><p>Maior controle sobre a saúde e segurança do trabalhador.</p></div>
+        <div class="es-item" data-stagger><span class="n">3</span><p>Todos os exames médicos ocupacionais são registrados diretamente no sistema.</p></div>
+        <div class="es-item" data-stagger><span class="n">4</span><p>Assessorias em medicina e segurança do trabalho geram as informações corretas para exportação.</p></div>
+      </div>
+    </div>
+    <div class="es-visual" data-fade>
+      <div class="core">
+        <h3>eSocial<small>compliance total</small></h3>
+        <div class="es-orbit"><span class="sat">SST</span></div>
+        <div class="es-orbit o2"><span class="sat">Exames ocupacionais</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATS ============ -->
+<section class="stats section-pad">
+  <div class="container">
+    <div class="sec-head center">
+      <span class="sec-label" data-fade>Focados em excelência</span>
+      <h2 class="sec-title" data-title>Atendimento de <span class="accent">alta qualidade</span>, em números</h2>
+    </div>
+    <div class="row">
+      <div class="stat" data-stagger><div class="big"><span class="count" data-to="25">0</span><em>+</em></div><p>Anos de excelência no mercado, desde 2001</p></div>
+      <div class="stat" data-stagger><div class="big"><span class="count" data-to="14">0</span><em>+</em></div><p>Tipos de exames e avaliações disponíveis</p></div>
+      <div class="stat" data-stagger><div class="big"><span class="count" data-to="20">0</span><em>%</em></div><p>De desconto nos exames com o Cartão Fidelidade Lufer</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="testimonials section-pad">
+  <div class="container">
+    <div class="sec-head center">
+      <span class="sec-label" data-fade>Depoimentos</span>
+      <h2 class="sec-title" data-title>O que nossos <span class="accent">clientes</span> falam</h2>
+    </div>
+    <div class="t-stage" id="t-stage">
+      <div class="t-slide active">
+        <div class="quote-mark">“</div>
+        <blockquote>Sem dúvida, a Lufer é uma empresa completa no quesito Saúde e Segurança do Trabalho.</blockquote>
+        <div class="who"><span class="av">C</span><div><b>Cristian</b><small>Delman</small></div></div>
+      </div>
+      <div class="t-slide">
+        <div class="quote-mark">“</div>
+        <blockquote>A Lufer é uma empresa de Saúde e Segurança do Trabalho bem completa.</blockquote>
+        <div class="who"><span class="av">D</span><div><b>Dayane</b><small>Rocha</small></div></div>
+      </div>
+      <div class="t-slide">
+        <div class="quote-mark">“</div>
+        <blockquote>É de se parabenizar a atenção que a Lufer dá aos serviços prestados para a nossa empresa.</blockquote>
+        <div class="who"><span class="av">R</span><div><b>Raphael</b><small>Ecopar</small></div></div>
+      </div>
+    </div>
+    <div class="t-nav" id="t-nav">
+      <button class="t-dot" data-hover aria-label="Depoimento 1"><i></i></button>
+      <button class="t-dot" data-hover aria-label="Depoimento 2"><i></i></button>
+      <button class="t-dot" data-hover aria-label="Depoimento 3"><i></i></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA / FORM ============ -->
+<section class="cta section-pad" id="orcamento">
+  <div class="container">
+    <div class="panel" data-scale>
+      <div>
+        <h2>Procurando uma clínica qualificada para os exames da sua empresa?</h2>
+        <p>Você acaba de encontrar. Preencha o formulário e nossa equipe enviará um orçamento personalizado.</p>
+        <ul class="perks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Resposta rápida pelo WhatsApp</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Atendimento para empresas de todos os portes</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>20% de desconto com o Cartão Fidelidade</li>
+        </ul>
+      </div>
+      <form id="quote-form">
+        <div class="field">
+          <input type="text" id="f-name" placeholder=" " required>
+          <label for="f-name">Seu nome</label>
+        </div>
+        <div class="field">
+          <input type="text" id="f-company" placeholder=" ">
+          <label for="f-company">Empresa</label>
+        </div>
+        <div class="field">
+          <input type="tel" id="f-phone" placeholder=" " required>
+          <label for="f-phone">Telefone / WhatsApp</label>
+        </div>
+        <div class="field">
+          <textarea id="f-msg" rows="3" placeholder=" "></textarea>
+          <label for="f-msg">O que sua empresa precisa?</label>
+        </div>
+        <button type="submit" class="btn btn-white" data-hover data-magnetic>
+          Enviar pelo WhatsApp
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </button>
+        <span class="form-note">Sua mensagem será enviada diretamente ao nosso WhatsApp comercial.</span>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact section-pad" id="contato">
+  <div class="container">
+    <div class="sec-head center">
+      <span class="sec-label" data-fade>Contato</span>
+      <h2 class="sec-title" data-title>Estamos <span class="accent">pertinho</span> de você</h2>
+    </div>
+    <div class="grid">
+      <div class="c-card" data-stagger>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
+        <h3>Localização</h3>
+        <p>Vila Bancária, 2 – Poço<br>Maceió – AL, Brasil</p>
+        <a href="https://goo.gl/maps/y8RzSzx7PAFpAfBTA" target="_blank" rel="noopener" data-hover>Ver no Google Maps →</a>
+      </div>
+      <div class="c-card" data-stagger>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg></div>
+        <h3>Telefones</h3>
+        <a href="tel:+558233170823" data-hover>(82) 3317-0823</a>
+        <a href="tel:+558233170826" data-hover>(82) 3317-0826</a>
+        <a href="https://wa.me/5582991592572" target="_blank" rel="noopener" data-hover>(82) 99159-2572 · WhatsApp</a>
+        <a href="mailto:contato@clinicalufer.com.br" data-hover>contato@clinicalufer.com.br</a>
+      </div>
+      <div class="c-card" data-stagger>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
+        <h3>Horários de funcionamento</h3>
+        <table class="hours-table">
+          <tr><td>Segunda – Quinta</td><td>07:00 – 17:00</td></tr>
+          <tr><td>Sexta</td><td>07:00 – 16:00</td></tr>
+          <tr><td>Sábado</td><td>08:00 – 12:00</td></tr>
+          <tr><td>Domingo</td><td class="closed">Fechado</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container top">
+    <div>
+      <a href="#inicio" class="logo" data-hover>
+        <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span>
+        lufer<span class="dot">lab</span>
+      </a>
+      <p class="about-f">Empresa de Medicina Ocupacional com solução completa, diferenciada e especializada. Atuamos no mercado desde 2001.</p>
+      <div class="socials">
+        <a href="http://instagram.com/clinicalufer" target="_blank" rel="noopener" aria-label="Instagram" data-hover><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.2.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.2.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2-.1-1.2-.1-1.6-.1-4.8s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4 1.2-.1 1.6-.1 4.8-.1Zm0 1.8c-3.1 0-3.5 0-4.7.1-1.1.1-1.5.2-1.9.3-.5.2-.8.4-1.1.7-.3.3-.5.6-.7 1.1-.1.4-.3.8-.3 1.9-.1 1.2-.1 1.6-.1 4.7s0 3.5.1 4.7c.1 1.1.2 1.5.3 1.9.2.5.4.8.7 1.1.3.3.6.5 1.1.7.4.1.8.3 1.9.3 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.1-.1 1.5-.2 1.9-.3.5-.2.8-.4 1.1-.7.3-.3.5-.6.7-1.1.1-.4.3-.8.3-1.9.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c-.1-1.1-.2-1.5-.3-1.9-.2-.5-.4-.8-.7-1.1-.3-.3-.6-.5-1.1-.7-.4-.1-.8-.3-1.9-.3-1.2-.1-1.6-.1-4.7-.1Zm0 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4Zm5.2-3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/></svg></a>
+        <a href="http://www.facebook.com/ClinicaLufer/" target="_blank" rel="noopener" aria-label="Facebook" data-hover><svg viewBox="0 0 24 24"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.2-1.5 1.5-1.5h1.4V4.9c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8V11H8v3h2.5v7h3Z"/></svg></a>
+        <a href="https://wa.me/5582991592572" target="_blank" rel="noopener" aria-label="WhatsApp" data-hover><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 1.8a8.2 8.2 0 1 1-4.2 15.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 0 1 12 3.8Zm-3.1 4c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.9 4.5 3.9 2.2.9 2.7.7 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3l-1.7-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.5-.7-2.3-1.5-.6-.6-1-1.3-1.2-1.6-.1-.2 0-.4.1-.5l.5-.6c.1-.2.1-.3.2-.5v-.5L10 8.2c-.2-.4-.4-.4-.6-.4h-.5Z"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <h4>Navegação</h4>
+      <ul>
+        <li><a href="#inicio" data-hover>Início</a></li>
+        <li><a href="#sobre" data-hover>Sobre a Lufer</a></li>
+        <li><a href="#servicos" data-hover>Serviços</a></li>
+        <li><a href="#esocial" data-hover>eSocial</a></li>
+        <li><a href="#orcamento" data-hover>Orçamento</a></li>
+        <li><a href="/" data-hover>Rede Lufer — site principal ↗</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Atendimento</h4>
+      <ul>
+        <li><a href="tel:+558233170823" data-hover>(82) 3317-0823</a></li>
+        <li><a href="tel:+558233170826" data-hover>(82) 3317-0826</a></li>
+        <li><a href="https://wa.me/5582991592572" data-hover>(82) 99159-2572</a></li>
+        <li><a href="mailto:contato@clinicalufer.com.br" data-hover>contato@clinicalufer.com.br</a></li>
+        <li>Vila Bancária, 2 – Poço, Maceió – AL</li>
+      </ul>
+    </div>
+  </div>
+  <div class="mega" id="footer-mega" aria-hidden="true">LUFER</div>
+  <div class="container bottom">
+    <span>© <span id="year"></span> LuferLab · uma empresa <a href="/" data-hover style="text-decoration:underline">Rede Lufer</a></span>
+    <span>Maceió · Alagoas · Brasil</span>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/5582991592572" target="_blank" rel="noopener" aria-label="Fale conosco pelo WhatsApp" data-hover>
+  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm-3.1 5.8c.2 0 .4 0 .6.4l.8 2c.1.2.1.3-.2.5l-.5.6c-.1.1-.2.3-.1.5.2.3.6 1 1.2 1.6.8.8 1.6 1.2 2.3 1.5.2.1.4.1.5-.1l.8-1c.2-.2.4-.2.6-.1l1.7.8c.3.1.4.2.5.3 0 .1 0 .6-.2 1.2-.2.6-1.2 1.1-1.7 1.2-.5 0-1 .2-3.2-.7-2.7-1-4.4-3.7-4.5-3.9-.1-.2-1-1.4-1-2.6s.7-1.8.9-2.1c.2-.2.5-.3.7-.3h.5Z"/></svg>
+</a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* ============ SERVICES DATA ============ */
+const ICONS = {
+  lab:'<path d="M9 3h6M10 3v5l-4.5 8.5A3 3 0 0 0 8.2 21h7.6a3 3 0 0 0 2.7-4.5L14 8V3"/><path d="M8 15h8"/>',
+  doc:'<circle cx="12" cy="8" r="3.5"/><path d="M5 21c.7-4 3.4-6 7-6s6.3 2 7 6"/>',
+  ear:'<path d="M8 17a4 4 0 0 1 .6-6.6A5.5 5.5 0 1 1 17 9c0 2.5-1.6 3.4-2.7 4.6-.8.8-1 1.7-1.3 2.9A3 3 0 0 1 8 17Z"/><path d="M11 9a2.5 2.5 0 0 1 4 2"/>',
+  brain:'<path d="M9.5 3A3.5 3.5 0 0 0 6 6.5c-2 .5-3 2-3 4 0 1.4.6 2.6 1.7 3.3A4 4 0 0 0 9 20.5c1 0 2-.4 2.6-1V4.2A3.5 3.5 0 0 0 9.5 3Z"/><path d="M14.5 3A3.5 3.5 0 0 1 18 6.5c2 .5 3 2 3 4 0 1.4-.6 2.6-1.7 3.3A4 4 0 0 1 15 20.5c-1 0-2-.4-2.6-1"/>',
+  heart:'<path d="M3 12h4l2-5 3 10 2.5-6 1.5 1h5"/>',
+  balance:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 3"/>',
+  lungs:'<path d="M12 4v6M10 8c-1.5-1-4-1-5.5 1.5S3 18 4.5 19.5 9 20 9.5 18 10 10 10 8ZM14 8c1.5-1 4-1 5.5 1.5S21 18 19.5 19.5 15 20 14.5 18 14 10 14 8Z"/>',
+  xray:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 6v12M8 9h8M8 12h8M9 15h6"/>',
+  psy:'<path d="M12 3a7 7 0 0 1 7 7c0 2-1 3.5-2 5l-.5 3H10l-.3-2H8a2 2 0 0 1-2-2v-2H4.5L6 8.5A7 7 0 0 1 12 3Z"/><circle cx="12" cy="10" r="2"/>',
+  eye:'<path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="3"/>',
+  run:'<circle cx="14" cy="5" r="2"/><path d="M6 20l3.5-6L8 10.5l4-2.5 2.5 3.5H18M10.5 14l1.5 2.5-1 3.5"/>',
+  wave:'<path d="M4 4h16v16H4z" opacity="0"/><path d="M3 12c2-4 4-4 6 0s4 4 6 0 4-4 6 0"/>',
+  clip:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4a3 3 0 0 1 6 0M9 11h6M9 15h4"/>',
+  cross:'<path d="M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6V4Z"/>'
+};
+const SERVICES = [
+  ['lab','Exames Laboratoriais','Coleta e análises clínicas completas com resultados confiáveis e ágeis.'],
+  ['doc','Consultas','Consultas médicas ocupacionais com equipe especializada e humanizada.'],
+  ['ear','Audiometria','Avaliação auditiva essencial para ambientes com exposição a ruído.'],
+  ['brain','Eletroencefalograma','Registro da atividade elétrica cerebral com equipamentos modernos.'],
+  ['heart','Eletrocardiograma','Avaliação da saúde cardíaca do colaborador com precisão.'],
+  ['balance','Otoneuro','Exame otoneurológico para funções de equilíbrio e audição.'],
+  ['lungs','Espirometria','Avaliação da função pulmonar, indispensável em diversos setores.'],
+  ['xray','Raio-X','Exames de imagem que atendem às normas ocupacionais vigentes.'],
+  ['psy','Avaliação Psicológica','Avaliações psicossociais para funções de risco e admissões.'],
+  ['eye','Acuidade Visual','Triagem visual rápida e precisa para o dia a dia do trabalho.'],
+  ['run','Teste Ergométrico','Avaliação cardiovascular sob esforço físico controlado.'],
+  ['wave','Ultrassonografia','Diagnóstico por imagem com tecnologia moderna e segura.'],
+  ['eye','Avaliação Oftalmológica','Consulta oftalmológica completa para saúde ocular do trabalhador.'],
+  ['clip','ASO','Atestado de Saúde Ocupacional: admissional, periódico e demissional.']
+];
+const track = document.getElementById('services-track');
+track.innerHTML = SERVICES.map(([ic,t,d],i)=>`
+  <article class="s-card" data-hover>
+    <span class="num">${String(i+1).padStart(2,'0')} / ${SERVICES.length}</span>
+    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICONS[ic]}</svg></div>
+    <h3>${t}</h3>
+    <p>${d}</p>
+    <a href="#orcamento" class="go">Solicitar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+  </article>`).join('');
+
+/* ============ CURSOR ============ */
+const dot = document.querySelector('.cursor-dot'), ring = document.querySelector('.cursor-ring');
+if (window.matchMedia('(hover:hover)').matches){
+  let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
+  addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;gsap.set(dot,{x:mx,y:my})});
+  gsap.ticker.add(()=>{rx+=(mx-rx)*.14;ry+=(my-ry)*.14;gsap.set(ring,{x:rx,y:ry})});
+  const bindHover=()=>document.querySelectorAll('[data-hover],a,button').forEach(el=>{
+    el.addEventListener('mouseenter',()=>ring.classList.add('is-hover'));
+    el.addEventListener('mouseleave',()=>ring.classList.remove('is-hover'));
+  });
+  bindHover();
+}
+
+/* ============ MAGNETIC BUTTONS ============ */
+document.querySelectorAll('[data-magnetic]').forEach(el=>{
+  el.addEventListener('mousemove',e=>{
+    const r=el.getBoundingClientRect();
+    gsap.to(el,{x:(e.clientX-r.left-r.width/2)*.25,y:(e.clientY-r.top-r.height/2)*.35,duration:.4,ease:'power2.out'});
+  });
+  el.addEventListener('mouseleave',()=>gsap.to(el,{x:0,y:0,duration:.6,ease:'elastic.out(1,.4)'}));
+});
+
+/* ============ THREE.JS HERO ============ */
+(function(){
+  const canvas=document.getElementById('hero-canvas');
+  const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  const scene=new THREE.Scene();
+  const camera=new THREE.PerspectiveCamera(60,1,.1,100);
+  camera.position.set(0,4.2,11);
+  camera.lookAt(0,0,0);
+
+  // particle wave grid
+  const COLS=110,ROWS=55,SEP=.42;
+  const positions=new Float32Array(COLS*ROWS*3);
+  let i=0;
+  for(let x=0;x<COLS;x++)for(let z=0;z<ROWS;z++){
+    positions[i++]=(x-COLS/2)*SEP;
+    positions[i++]=0;
+    positions[i++]=(z-ROWS/2)*SEP;
+  }
+  const geo=new THREE.BufferGeometry();
+  geo.setAttribute('position',new THREE.BufferAttribute(positions,3));
+  const mat=new THREE.PointsMaterial({color:0x13AFF0,size:.055,transparent:true,opacity:.55,depthWrite:false});
+  const points=new THREE.Points(geo,mat);
+  points.position.y=-2.2;
+  scene.add(points);
+
+  // wireframe icosahedron accent
+  const ico=new THREE.Mesh(
+    new THREE.IcosahedronGeometry(2.6,1),
+    new THREE.MeshBasicMaterial({color:0x13AFF0,wireframe:true,transparent:true,opacity:.10})
+  );
+  ico.position.set(5.4,1.4,-2);
+  scene.add(ico);
+
+  let mouseX=0,mouseY=0;
+  addEventListener('mousemove',e=>{
+    mouseX=(e.clientX/innerWidth-.5)*2;
+    mouseY=(e.clientY/innerHeight-.5)*2;
+  });
+
+  function resize(){
+    const w=canvas.clientWidth,h=canvas.clientHeight;
+    renderer.setSize(w,h,false);
+    camera.aspect=w/h;camera.updateProjectionMatrix();
+  }
+  resize();addEventListener('resize',resize);
+
+  let visible=true;
+  new IntersectionObserver(([e])=>visible=e.isIntersecting).observe(canvas);
+
+  const clock=new THREE.Clock();
+  (function animate(){
+    requestAnimationFrame(animate);
+    if(!visible||prefersReduced&&clock.getElapsedTime()>2)return;
+    const t=clock.getElapsedTime();
+    const pos=geo.attributes.position.array;
+    let j=0;
+    for(let x=0;x<COLS;x++)for(let z=0;z<ROWS;z++){
+      const px=pos[j],pz=pos[j+2];
+      pos[j+1]=Math.sin(px*.55+t*1.1)*.45+Math.cos(pz*.45+t*.8)*.45;
+      j+=3;
+    }
+    geo.attributes.position.needsUpdate=true;
+    ico.rotation.x=t*.12;ico.rotation.y=t*.16;
+    camera.position.x+=((mouseX*1.2)-camera.position.x)*.04;
+    camera.position.y+=((4.2-mouseY*.8)-camera.position.y)*.04;
+    camera.lookAt(0,0,0);
+    renderer.render(scene,camera);
+  })();
+})();
+
+/* ============ PRELOADER ============ */
+const plCount=document.querySelector('.pl-count'),plBar=document.querySelector('.pl-bar i');
+const intro=gsap.timeline();
+intro
+  .to('#preloader .pl-logo span',{y:0,duration:.8,stagger:.06,ease:'power3.out'})
+  .to({v:0},{v:100,duration:1.4,ease:'power2.inOut',onUpdate(){
+    const v=Math.round(this.targets()[0].v);
+    plCount.textContent=v+'%';plBar.style.width=v+'%';
+  }},'-=.3')
+  .to('#preloader .pl-inner',{y:-40,opacity:0,duration:.5,ease:'power2.in'})
+  .set('#preloader',{display:'none'})
+  .to('.curtain div',{scaleY:1,duration:.45,stagger:.07,ease:'power3.inOut'},'-=.55')
+  .to('.curtain div',{scaleY:0,transformOrigin:'bottom',duration:.5,stagger:.07,ease:'power3.inOut'})
+  .set('.curtain',{display:'none'})
+  .add(heroIntro,'-=.6');
+
+/* hero intro */
+function heroIntro(){
+  const title=document.getElementById('hero-title');
+  const underline=document.querySelector('.hero h1 .accent svg path');
+  if(underline){
+    const len=underline.getTotalLength();
+    underline.style.strokeDasharray=len;
+    underline.style.strokeDashoffset=len;
+  }
+  const tl=gsap.timeline();
+  tl.from(title,{y:60,opacity:0,duration:1,ease:'power3.out'})
+    .from('.hero [data-fade]',{y:34,opacity:0,duration:.8,stagger:.12,ease:'power3.out'},'-=.6')
+    .from('.h-card',{y:60,opacity:0,scale:.92,duration:.9,stagger:.14,ease:'back.out(1.4)'},'-=.7')
+    .from('.h-ring',{scale:.6,opacity:0,duration:1.2,ease:'power3.out'},'-=1')
+    .to(underline,{strokeDashoffset:0,duration:1,ease:'power2.inOut'},'-=.8');
+}
+
+/* floating cards loop */
+document.querySelectorAll('[data-float]').forEach(el=>{
+  const n=+el.dataset.float;
+  gsap.to(el,{y:n%2? -14:14,duration:2.6+n*.5,yoyo:true,repeat:-1,ease:'sine.inOut'});
+});
+
+/* ============ HEADER hide/show + progress ============ */
+let lastY=0;
+const header=document.getElementById('site-header');
+addEventListener('scroll',()=>{
+  const y=scrollY;
+  header.classList.toggle('hidden',y>lastY&&y>400);
+  lastY=y;
+},{passive:true});
+gsap.to('#scrollbar-progress',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.3}});
+
+/* ============ MOBILE MENU ============ */
+const burger=document.getElementById('burger'),mm=document.getElementById('mobile-menu');
+burger.addEventListener('click',()=>{
+  const open=mm.classList.toggle('open');
+  burger.classList.toggle('open',open);
+  if(open)gsap.to('#mobile-menu a',{opacity:1,y:0,duration:.6,stagger:.07,delay:.25,ease:'power3.out'});
+  else gsap.set('#mobile-menu a',{opacity:0,y:30});
+});
+mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+  mm.classList.remove('open');burger.classList.remove('open');gsap.set('#mobile-menu a',{opacity:0,y:30});
+}));
+
+/* ============ MARQUEE ============ */
+(function(){
+  const t=document.getElementById('marquee-track');
+  t.innerHTML+=t.innerHTML;
+  gsap.to(t,{xPercent:-50,duration:26,ease:'none',repeat:-1});
+})();
+
+/* ============ SCROLL REVEALS ============ */
+document.querySelectorAll('[data-title]').forEach(el=>{
+  gsap.from(el,{y:56,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 86%'}});
+});
+document.querySelectorAll('section [data-fade]:not(.hero [data-fade])').forEach(el=>{
+  if(el.closest('.hero'))return;
+  gsap.from(el,{y:34,opacity:0,duration:.85,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 90%'}});
+});
+document.querySelectorAll('.cards, .es-list, .stats .row, .contact .grid').forEach(group=>{
+  const items=group.querySelectorAll('[data-stagger]');
+  gsap.from(items,{y:50,opacity:0,duration:.9,stagger:.12,ease:'power3.out',
+    scrollTrigger:{trigger:group,start:'top 85%'},
+    onComplete:()=>items.forEach(i=>i.classList.add('on'))});
+});
+document.querySelectorAll('[data-scale]').forEach(el=>{
+  gsap.from(el,{scale:.94,opacity:0,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 82%'}});
+});
+document.querySelectorAll('[data-parallax]').forEach(el=>{
+  gsap.to(el,{y:-46,ease:'none',scrollTrigger:{trigger:el,start:'top bottom',end:'bottom top',scrub:1}});
+});
+gsap.from('#footer-mega',{y:120,opacity:0,duration:1.2,ease:'power3.out',scrollTrigger:{trigger:'footer',start:'top 75%'}});
+
+/* ============ COUNTERS ============ */
+document.querySelectorAll('.count').forEach(el=>{
+  const to=+el.dataset.to;
+  gsap.to(el,{innerText:to,duration:2,snap:{innerText:1},ease:'power2.out',
+    scrollTrigger:{trigger:el,start:'top 88%'}});
+});
+
+/* ============ SERVICES HORIZONTAL SCROLL ============ */
+gsap.matchMedia().add('(min-width:1025px)',()=>{
+  const track=document.getElementById('services-track');
+  const getX=()=>-(track.scrollWidth-innerWidth+((innerWidth-Math.min(1220,innerWidth*.92))/2));
+  const tween=gsap.to(track,{x:getX,ease:'none',
+    scrollTrigger:{
+      trigger:'.services',start:'top top',
+      end:()=> '+='+(track.scrollWidth-innerWidth+400),
+      pin:true,scrub:1,invalidateOnRefresh:true,
+      onUpdate:self=>{document.getElementById('services-bar').style.width=(self.progress*100)+'%'}
+    }});
+  return ()=>tween.scrollTrigger&&tween.scrollTrigger.kill();
+});
+
+/* ============ CARD TILT ============ */
+if(window.matchMedia('(hover:hover)').matches){
+  document.querySelectorAll('[data-tilt]').forEach(card=>{
+    card.addEventListener('mousemove',e=>{
+      const r=card.getBoundingClientRect();
+      const rx=((e.clientY-r.top)/r.height-.5)*-8;
+      const ry=((e.clientX-r.left)/r.width-.5)*8;
+      gsap.to(card,{rotateX:rx,rotateY:ry,transformPerspective:800,duration:.4,ease:'power2.out'});
+    });
+    card.addEventListener('mouseleave',()=>gsap.to(card,{rotateX:0,rotateY:0,duration:.7,ease:'elastic.out(1,.5)'}));
+  });
+}
+
+/* ============ TESTIMONIALS ============ */
+(function(){
+  const slides=[...document.querySelectorAll('.t-slide')];
+  const dots=[...document.querySelectorAll('.t-dot')];
+  let cur=0,timer;
+  function show(n){
+    if(n===cur&&timer)return;
+    const old=slides[cur];cur=(n+slides.length)%slides.length;
+    const next=slides[cur];
+    gsap.to(old,{opacity:0,y:-24,duration:.45,ease:'power2.in',onComplete(){
+      old.classList.remove('active');gsap.set(old,{clearProps:'all'});
+      next.classList.add('active');
+      gsap.fromTo(next,{opacity:0,y:30},{opacity:1,y:0,duration:.6,ease:'power3.out'});
+    }});
+    runDots();
+  }
+  function runDots(){
+    dots.forEach((d,i)=>{
+      gsap.killTweensOf(d.firstElementChild);
+      gsap.set(d.firstElementChild,{scaleX:0});
+      if(i===cur)gsap.to(d.firstElementChild,{scaleX:1,duration:6,ease:'none'});
+    });
+    clearTimeout(timer);
+    timer=setTimeout(()=>show(cur+1),6000);
+  }
+  dots.forEach((d,i)=>d.addEventListener('click',()=>show(i)));
+  gsap.set(slides[0],{opacity:1});
+  runDots();
+})();
+
+/* ============ SMOOTH ANCHORS ============ */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const target=document.querySelector(a.getAttribute('href'));
+    if(!target)return;
+    e.preventDefault();
+    target.scrollIntoView({behavior:prefersReduced?'auto':'smooth'});
+  });
+});
+
+/* ============ FORM → WHATSAPP ============ */
+document.getElementById('quote-form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const g=id=>document.getElementById(id).value.trim();
+  const msg=`Olá! Gostaria de solicitar um orçamento.%0A%0A*Nome:* ${encodeURIComponent(g('f-name'))}%0A*Empresa:* ${encodeURIComponent(g('f-company')||'—')}%0A*Telefone:* ${encodeURIComponent(g('f-phone'))}%0A*Necessidade:* ${encodeURIComponent(g('f-msg')||'Orçamento geral')}`;
+  window.open(`https://wa.me/5582991592572?text=${msg}`,'_blank');
+});
+</script>
+</body>
+</html>
