@@ -320,7 +320,7 @@ section{position:relative}
 
 /* ================= UNIDADES ================= */
 .unidades{background:var(--paper)}
-.unidades .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.unidades .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .u-card{border-radius:var(--r-lg);background:var(--char);color:#fff;padding:40px 34px;min-height:400px;display:flex;flex-direction:column;position:relative;overflow:hidden;transition:transform .45s var(--ease)}
 .u-card:hover{transform:translateY(-10px)}
 .u-card::after{content:'';position:absolute;bottom:-70px;right:-70px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(43,197,169,.3),transparent 70%);transition:transform .5s var(--ease)}
@@ -390,7 +390,7 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.08);padding:26px 0;display
   .esocial .grid,.cartao .grid,.cta .panel{grid-template-columns:1fr;gap:50px}
   .stats .row{grid-template-columns:1fr 1fr}
   .stat{border-top:1px solid var(--line-w)}
-  .unidades .grid{grid-template-columns:1fr;max-width:560px;margin-inline:auto}
+  .unidades .grid{grid-template-columns:1fr 1fr;max-width:760px;margin-inline:auto}
   .acts-row{grid-template-columns:1fr 1fr}
   footer .top{grid-template-columns:1fr 1fr;gap:44px}
   .camp-track{overflow-x:auto;padding:4px calc((100vw - min(1240px,92vw))/2) 24px;width:auto;scroll-snap-type:x mandatory}
@@ -400,6 +400,7 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.08);padding:26px 0;display
 }
 @media (max-width:620px){
   .features .cards,.acts-row,.stats .row,footer .top{grid-template-columns:1fr}
+  .unidades .grid{grid-template-columns:1fr;max-width:400px}
   .section-pad{padding:90px 0}
   .hero{padding-top:130px}
   .hero .meta-strip{gap:24px}
@@ -476,8 +477,8 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.08);padding:26px 0;display
     </div>
     <div class="meta-strip" data-fade>
       <div class="meta"><b>4</b><small>divisões integradas</small></div>
-      <div class="meta"><b>3</b><small>unidades</small></div>
-      <div class="meta"><b>2</b><small>cidades — Maceió e Arapiraca</small></div>
+      <div class="meta"><b>4</b><small>unidades</small></div>
+      <div class="meta"><b>3</b><small>cidades — Maceió, Arapiraca e Delmiro Gouveia</small></div>
       <div class="meta"><b>100%</b><small>atendimento digital</small></div>
     </div>
   </div>
@@ -755,14 +756,14 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.08);padding:26px 0;display
   <div class="container">
     <div class="sec-head center">
       <span class="sec-label" data-fade>Onde estamos</span>
-      <h2 class="sec-title" data-title>Três unidades, duas cidades</h2>
+      <h2 class="sec-title" data-title>Quatro unidades, três cidades</h2>
       <p class="sec-sub" data-fade style="margin-inline:auto">Ambientes amplos, confortáveis e climatizados, em áreas estratégicas com pontos de ônibus em toda a proximidade.</p>
     </div>
     <div class="grid">
       <div class="u-card" data-stagger>
         <span class="city">Maceió · AL</span>
-        <h3>Unidade Poço</h3>
-        <p>Vila Bancária, 2 – Poço. Sede da rede, com centro de diagnósticos, auditório para treinamentos e atendimento completo.</p>
+        <h3>Unidade Poço · Matriz</h3>
+        <p>Rua Vila Bancária, 2 – Poço, Maceió – AL, 57025-640. Sede da rede, com centro de diagnósticos, auditório para treinamentos e atendimento completo.</p>
         <ul>
           <li>Centro de diagnósticos</li>
           <li>Auditório para treinamentos</li>
@@ -772,7 +773,7 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.08);padding:26px 0;display
       <div class="u-card alt" data-stagger>
         <span class="city">Maceió · AL</span>
         <h3>Unidade Antares</h3>
-        <p>Bairro Antares. Medicina e segurança do trabalho com posto de coleta do LuferLab.</p>
+        <p>Av. Menino Marcelo, 5086 – Antares, Maceió – AL, 57073-470. Medicina e segurança do trabalho com posto de coleta do LuferLab.</p>
         <ul>
           <li>Medicina e Segurança do Trabalho</li>
           <li>Posto de coleta LuferLab</li>
@@ -782,11 +783,21 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.08);padding:26px 0;display
       <div class="u-card" data-stagger>
         <span class="city">Arapiraca · AL</span>
         <h3>Unidade Arapiraca</h3>
-        <p>No centro da cidade, levando o ecossistema completo da Rede Lufer ao agreste alagoano.</p>
+        <p>Rua Pedro Correia, 269 – Centro, Arapiraca – AL, 57300-510. Levando o ecossistema completo da Rede Lufer ao agreste alagoano.</p>
         <ul>
           <li>Exames e diagnósticos</li>
           <li>Posto de coleta LuferLab</li>
           <li>Auditório para treinamentos</li>
+        </ul>
+      </div>
+      <div class="u-card alt" data-stagger>
+        <span class="city">Delmiro Gouveia · AL</span>
+        <h3>Unidade Delmiro Gouveia</h3>
+        <p>R. Mal. Mascarenhas de Morais, 54 – Eldorado, Delmiro Gouveia – AL, 57480-000. Levando a rede ao sertão alagoano.</p>
+        <ul>
+          <li>Exames e diagnósticos</li>
+          <li>Posto de coleta LuferLab</li>
+          <li>Ambiente climatizado</li>
         </ul>
       </div>
     </div>
@@ -859,7 +870,7 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.08);padding:26px 0;display
         <li><a href="https://wa.me/5582991592572" data-hover>(82) 99159-2572 · WhatsApp</a></li>
         <li><a href="mailto:comercial@clinicalufer.com.br" data-hover>comercial@clinicalufer.com.br</a></li>
         <li>Segunda a sexta · 07:00 – 17:00</li>
-        <li>Maceió e Arapiraca · AL</li>
+        <li>Maceió · Arapiraca · Delmiro Gouveia · AL</li>
       </ul>
     </div>
   </div>
