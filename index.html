@@ -108,14 +108,14 @@ header.light .burger span{background:var(--ink)}
 /* ================= HERO ================= */
 .hero{position:relative;min-height:100svh;background:var(--char);color:#fff;display:flex;align-items:center;overflow:hidden;padding:140px 0 110px}
 #net-canvas{position:absolute;inset:0;width:100%;height:100%}
-.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(1000px 550px at 70% 30%,rgba(255,255,255,.07),transparent 60%),radial-gradient(800px 480px at 12% 80%,rgba(43,197,169,.06),transparent 60%),linear-gradient(to bottom,rgba(46,46,46,0) 60%,var(--char) 98%);pointer-events:none}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(1000px 550px at 70% 30%,rgba(255,255,255,.07),transparent 60%),radial-gradient(800px 480px at 12% 80%,rgba(43,197,169,.16),transparent 60%),linear-gradient(to bottom,rgba(46,46,46,0) 60%,var(--char) 98%);pointer-events:none}
 .hero .container{position:relative;z-index:2}
-.hero .eyebrow{display:inline-flex;align-items:center;gap:12px;padding:9px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.8);font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:12px;padding:9px 20px;border-radius:999px;border:1px solid rgba(43,197,169,.4);color:rgba(255,255,255,.8);font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500}
 .hero .eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--lab-teal);box-shadow:0 0 12px var(--lab-teal)}
 .hero h1{color:#fff;font-weight:800;font-size:clamp(3rem,9.5vw,8rem);letter-spacing:.02em;line-height:.98;margin:34px 0 0}
 .hero h1 .row{display:block;overflow:hidden}
 .hero h1 .row>span{display:inline-block;transform:translateY(110%)}
-.hero h1 .row:last-child>span{background:linear-gradient(100deg,#fff 20%,#C7D2CF 45%,#fff 62%,#BFE9E0 84%,#fff 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 8s linear infinite}
+.hero h1 .row:last-child>span{background:linear-gradient(100deg,#fff 20%,#7FDCC9 45%,#fff 62%,#BFE9E0 84%,#fff 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 8s linear infinite}
 @keyframes shimmer{to{background-position:-220% 0}}
 .hero h1 .thin{font-weight:300;color:var(--grey-l);letter-spacing:.4em;font-size:.32em;display:block;margin-bottom:10px}
 .hero .sub-row{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-top:44px;flex-wrap:wrap}
@@ -146,14 +146,6 @@ section{position:relative}
 .sec-head{max-width:760px;margin-bottom:72px}
 .sec-head.center{margin-inline:auto;text-align:center}
 .sec-head.center .sec-label::after{content:'';width:36px;height:2px;background:var(--teal)}
-
-/* ================= MANIFESTO ================= */
-.manifesto{background:radial-gradient(900px 600px at 85% 20%,var(--teal-ghost),transparent 60%),var(--paper)}
-.manifesto .wrap{min-height:100vh;display:flex;align-items:center}
-.manifesto p{font-family:'Sora';font-weight:600;font-size:clamp(1.6rem,3.6vw,3rem);line-height:1.35;max-width:1080px;letter-spacing:-.01em}
-.manifesto p .w{color:rgba(35,35,35,.16);transition:none}
-.manifesto p .hl{white-space:nowrap}
-.manifesto p .hl.teal .w{color:rgba(78,189,172,.25)}
 
 /* ================= DIVISIONS (sticky chapters) ================= */
 #divisoes{background:var(--ink)}
@@ -308,16 +300,6 @@ section{position:relative}
 .cartao .esp span{font-size:.8rem;font-weight:500;background:#fff;border:1px solid var(--line);padding:9px 18px;border-radius:999px;transition:.3s var(--ease)}
 .cartao .esp span:hover{background:var(--teal-deep);color:#fff;border-color:var(--teal-deep);transform:translateY(-3px)}
 
-/* ================= PARCEIROS ================= */
-.parceiros{background:#fff;padding:110px 0;overflow:hidden}
-.parceiros .sec-head{margin-bottom:56px}
-.p-marquee{overflow:hidden;padding:16px 0;border-block:1px solid var(--line)}
-.p-marquee+.p-marquee{border-top:none}
-.p-track{display:flex;width:max-content;will-change:transform}
-.p-track span{font-family:'Sora';font-weight:700;font-size:clamp(1.2rem,2.6vw,1.9rem);color:rgba(35,35,35,.32);padding:0 34px;white-space:nowrap;display:flex;align-items:center;gap:34px;transition:color .3s}
-.p-track span:hover{color:var(--teal-deep)}
-.p-track span::after{content:'·';color:rgba(35,35,35,.2)}
-
 /* ================= UNIDADES ================= */
 .unidades{background:var(--paper)}
 .unidades .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
@@ -432,7 +414,6 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.08);padding:26px 0;display
   <div class="head-inner">
     <a href="#inicio" class="logo" data-hover><small>R E D E</small><b>LUFER</b></a>
     <nav class="desktop">
-      <a href="#rede" data-hover>A Rede</a>
       <a href="#divisoes" data-hover>Divisões</a>
       <a href="#diferenciais" data-hover>Diferenciais</a>
       <a href="#acoes" data-hover>Ações</a>
@@ -447,12 +428,11 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.08);padding:26px 0;display
 </header>
 
 <div id="mobile-menu">
-  <a href="#rede"><em>01</em>A Rede</a>
-  <a href="#divisoes"><em>02</em>Divisões</a>
-  <a href="#diferenciais"><em>03</em>Diferenciais</a>
-  <a href="#acoes"><em>04</em>Ações</a>
-  <a href="#unidades"><em>05</em>Unidades</a>
-  <a href="#orcamento"><em>06</em>Orçamento</a>
+  <a href="#divisoes"><em>01</em>Divisões</a>
+  <a href="#diferenciais"><em>02</em>Diferenciais</a>
+  <a href="#acoes"><em>03</em>Ações</a>
+  <a href="#unidades"><em>04</em>Unidades</a>
+  <a href="#orcamento"><em>05</em>Orçamento</a>
 </div>
 
 <main id="main">
@@ -491,13 +471,6 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.08);padding:26px 0;display
     <span>LuferLab</span><span>Medicina do Trabalho</span><span>Segurança do Trabalho</span><span>Treinamentos</span><span>eSocial</span><span>Centro de Diagnósticos</span><span>Clínica Móvel</span>
   </div>
 </div>
-
-<!-- MANIFESTO -->
-<section class="manifesto" id="rede">
-  <div class="container wrap">
-    <p id="manifesto-p">A Rede Lufer surgiu em 2001 e reúne, em um só lugar, <span class="hl teal">laboratório próprio,</span> centro de diagnósticos, medicina e segurança do trabalho. Ambientes amplos e climatizados, em áreas estratégicas de Maceió e Arapiraca, para cuidar de empresas de todos os ramos — e das pessoas que fazem tudo acontecer.</p>
-  </div>
-</section>
 
 <!-- DIVISÕES -->
 <section id="divisoes">
@@ -735,22 +708,6 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.08);padding:26px 0;display
   </div>
 </section>
 
-<!-- PARCEIROS -->
-<section class="parceiros">
-  <div class="container">
-    <div class="sec-head">
-      <span class="sec-label" data-fade>Parceiros</span>
-      <h2 class="sec-title" data-title>Mais de 80 empresas confiam na rede</h2>
-    </div>
-  </div>
-  <div class="p-marquee"><div class="p-track" data-dir="1">
-    <span>MRV</span><span>Renner</span><span>Sococo</span><span>Brisanet</span><span>Grupo Carlos Lyra</span><span>Parque Shopping</span><span>Sal e Brasa</span><span>Carajás</span><span>Vipetro</span><span>Solidez Engenharia</span><span>Ecopar</span><span>Delman</span>
-  </div></div>
-  <div class="p-marquee"><div class="p-track" data-dir="-1">
-    <span>Ritz Suítes</span><span>Mix Bom</span><span>Super Giro</span><span>Asa Branca</span><span>Fortex</span><span>Conenge</span><span>Rocha Empreendimentos</span><span>AllServ</span><span>Prime Incorporações</span><span>Casa de Mainha</span><span>Control</span><span>Ambimet</span>
-  </div></div>
-</section>
-
 <!-- UNIDADES -->
 <section class="unidades section-pad" id="unidades">
   <div class="container">
@@ -847,7 +804,7 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.08);padding:26px 0;display
     <div>
       <h4>A Rede</h4>
       <ul>
-        <li><a href="#rede" data-hover>Quem somos</a></li>
+        <li><a href="#diferenciais" data-hover>Quem somos</a></li>
         <li><a href="#diferenciais" data-hover>Diferenciais</a></li>
         <li><a href="#acoes" data-hover>Ações e campanhas</a></li>
         <li><a href="#cartao" data-hover>Cartão Desconto</a></li>
@@ -937,7 +894,7 @@ document.querySelectorAll('[data-magnetic]').forEach(el=>{
   el.addEventListener('mouseleave',()=>gsap.to(el,{x:0,y:0,duration:.6,ease:'elastic.out(1,.4)'}));
 });
 
-/* ========== THREE.JS NETWORK (a "rede") ========== */
+/* ========== THREE.JS HERO SCENE — ECG + molecules + crosses ========== */
 (function(){
   const canvas=document.getElementById('net-canvas');
   const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
@@ -946,31 +903,126 @@ document.querySelectorAll('[data-magnetic]').forEach(el=>{
   const camera=new THREE.PerspectiveCamera(60,1,.1,100);
   camera.position.set(0,0,14);
 
-  const N=150,BOUND={x:15,y:8,z:5},LINK=3.1;
-  const pts=[],vel=[];
-  for(let i=0;i<N;i++){
-    pts.push((Math.random()*2-1)*BOUND.x,(Math.random()*2-1)*BOUND.y,(Math.random()*2-1)*BOUND.z);
-    vel.push((Math.random()-.5)*.014,(Math.random()-.5)*.012,(Math.random()-.5)*.01);
+  const TEAL=new THREE.Color(0x2BC5A9);
+
+  function makeGlowTexture(){
+    const c=document.createElement('canvas');c.width=c.height=128;
+    const ctx=c.getContext('2d');
+    const g=ctx.createRadialGradient(64,64,0,64,64,64);
+    g.addColorStop(0,'rgba(170,245,230,.95)');
+    g.addColorStop(.4,'rgba(43,197,169,.5)');
+    g.addColorStop(1,'rgba(43,197,169,0)');
+    ctx.fillStyle=g;ctx.fillRect(0,0,128,128);
+    return new THREE.CanvasTexture(c);
   }
-  const pGeo=new THREE.BufferGeometry();
-  pGeo.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));
-  const points=new THREE.Points(pGeo,new THREE.PointsMaterial({color:0xffffff,size:.09,transparent:true,opacity:.85,depthWrite:false}));
-  scene.add(points);
+  const glowTex=makeGlowTexture();
 
-  const MAXSEG=2600;
-  const lPos=new Float32Array(MAXSEG*6);
-  const lGeo=new THREE.BufferGeometry();
-  lGeo.setAttribute('position',new THREE.BufferAttribute(lPos,3));
-  lGeo.setDrawRange(0,0);
-  const lines=new THREE.LineSegments(lGeo,new THREE.LineBasicMaterial({color:0xaab8b4,transparent:true,opacity:.16,depthWrite:false}));
-  scene.add(lines);
+  /* ---- a) ECG heartbeat line ---- */
+  const ECG_N=320,ECG_XMIN=-16,ECG_XMAX=16,ECG_PERIOD=8,ECG_BASE=-4.2,ECG_AMP=1.7,ECG_Z=.3;
+  const LOOP_DUR=6,FADE_LEN=3.2,TRAIL_MIN=.2;
 
-  // teal pulse nodes
-  const hub=new THREE.Points(
-    new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute([0,0,0,-6,2.4,-1,6.4,-2,-.5,3,3.4,1,-4.5,-3,.5],3)),
-    new THREE.PointsMaterial({color:0x2BC5A9,size:.24,transparent:true,opacity:.85,depthWrite:false})
-  );
-  scene.add(hub);
+  function gauss(p,c,w){const d=p-c;return Math.exp(-(d*d)/(2*w*w))}
+  function ecgY(x){
+    let p=((x%ECG_PERIOD)+ECG_PERIOD)%ECG_PERIOD/ECG_PERIOD,y=0;
+    y+=gauss(p,.15,.05)*.10;
+    y+=gauss(p,.315,.018)*-.12;
+    y+=gauss(p,.34,.016)*1;
+    y+=gauss(p,.368,.02)*-.28;
+    y+=gauss(p,.58,.08)*.22;
+    return y;
+  }
+
+  const ecgPos=new Float32Array(ECG_N*3);
+  const ecgCol=new Float32Array(ECG_N*3);
+  const ecgX=new Float32Array(ECG_N);
+  for(let i=0;i<ECG_N;i++){
+    const x=ECG_XMIN+i*(ECG_XMAX-ECG_XMIN)/(ECG_N-1);
+    ecgX[i]=x;
+    ecgPos[i*3]=x;ecgPos[i*3+1]=ECG_BASE+ecgY(x)*ECG_AMP;ecgPos[i*3+2]=ECG_Z;
+  }
+  const ecgGeo=new THREE.BufferGeometry();
+  ecgGeo.setAttribute('position',new THREE.BufferAttribute(ecgPos,3));
+  ecgGeo.setAttribute('color',new THREE.BufferAttribute(ecgCol,3));
+  const ecgLine=new THREE.Line(ecgGeo,new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:.95,depthWrite:false,blending:THREE.AdditiveBlending}));
+  scene.add(ecgLine);
+
+  const ecgDot=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:0xBFF3E8,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
+  ecgDot.scale.set(.9,.9,1);
+  scene.add(ecgDot);
+
+  const RSPIKES=[];
+  for(let k=Math.floor(ECG_XMIN/ECG_PERIOD)-1;k*ECG_PERIOD<=ECG_XMAX+ECG_PERIOD;k++){
+    const rx=k*ECG_PERIOD+.34*ECG_PERIOD;
+    if(rx>=ECG_XMIN&&rx<=ECG_XMAX)RSPIKES.push(rx);
+  }
+  const PULSE_N=4,PULSE_DUR=.7;
+  const pulses=[];
+  for(let i=0;i<PULSE_N;i++){
+    const spr=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:0x2BC5A9,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));
+    spr.scale.set(1.6,1.6,1);
+    scene.add(spr);
+    pulses.push({spr,active:false,start:0});
+  }
+  let pulseCursor=0,prevCursorX=ECG_XMIN;
+
+  /* ---- b) floating molecule clusters ---- */
+  const molGeo=new THREE.SphereGeometry(.07,6,5);
+  const CLUSTER_N=7;
+  const CLUSTERS=[];
+  for(let i=0;i<CLUSTER_N;i++){
+    const g=new THREE.Group();
+    const n=2+Math.floor(Math.random()*2);
+    const offs=[];
+    for(let s=0;s<n;s++){
+      const ox=(Math.random()-.5)*.5,oy=(Math.random()-.5)*.5,oz=(Math.random()-.5)*.3;
+      offs.push(ox,oy,oz);
+      const isTeal=Math.random()>.45;
+      const mesh=new THREE.Mesh(molGeo,new THREE.MeshBasicMaterial({color:isTeal?0x2BC5A9:0xffffff,transparent:true,opacity:isTeal?.55:.4,depthWrite:false}));
+      mesh.position.set(ox,oy,oz);
+      g.add(mesh);
+    }
+    const linePos=new Float32Array((n-1)*6);
+    for(let s=0;s<n-1;s++){
+      linePos[s*6]=offs[s*3];linePos[s*6+1]=offs[s*3+1];linePos[s*6+2]=offs[s*3+2];
+      linePos[s*6+3]=offs[(s+1)*3];linePos[s*6+4]=offs[(s+1)*3+1];linePos[s*6+5]=offs[(s+1)*3+2];
+    }
+    const lGeo2=new THREE.BufferGeometry();
+    lGeo2.setAttribute('position',new THREE.BufferAttribute(linePos,3));
+    g.add(new THREE.LineSegments(lGeo2,new THREE.LineBasicMaterial({color:0x8FE8D8,transparent:true,opacity:.28,depthWrite:false})));
+
+    g.position.set((Math.random()*2-1)*13,(Math.random()*2-1)*7,(Math.random()*2-1)*4.5-1);
+    scene.add(g);
+    CLUSTERS.push({
+      g,
+      drift:new THREE.Vector3((Math.random()-.5)*.008,(Math.random()-.5)*.006,(Math.random()-.5)*.004),
+      rot:new THREE.Vector3((Math.random()-.5)*.004,(Math.random()-.5)*.005,(Math.random()-.5)*.003),
+      bound:{x:14,y:8,z:5}
+    });
+  }
+
+  /* ---- c) drifting medical crosses ---- */
+  function crossShape(){
+    const s=new THREE.Shape(),a=.55,b=.18;
+    s.moveTo(-b,-a);s.lineTo(b,-a);s.lineTo(b,-b);s.lineTo(a,-b);s.lineTo(a,b);s.lineTo(b,b);
+    s.lineTo(b,a);s.lineTo(-b,a);s.lineTo(-b,b);s.lineTo(-a,b);s.lineTo(-a,-b);s.lineTo(-b,-b);s.closePath();
+    return s;
+  }
+  const crossGeo=new THREE.ExtrudeGeometry(crossShape(),{depth:.06,bevelEnabled:false});
+  const CROSS_N=5;
+  const CROSSES=[];
+  for(let i=0;i<CROSS_N;i++){
+    const wire=Math.random()>.4;
+    const mat=wire
+      ?new THREE.MeshBasicMaterial({color:0x2BC5A9,wireframe:true,transparent:true,opacity:.35,depthWrite:false})
+      :new THREE.MeshBasicMaterial({color:0x2BC5A9,transparent:true,opacity:.09,depthWrite:false});
+    const mesh=new THREE.Mesh(crossGeo,mat);
+    const scale=.7+Math.random()*1.1;
+    mesh.scale.set(scale,scale,scale);
+    mesh.position.set((Math.random()*2-1)*13,(Math.random()*2-1)*7.5,(Math.random()*2-1)*4-2);
+    mesh.rotation.set(Math.random()*Math.PI,Math.random()*Math.PI,Math.random()*Math.PI);
+    scene.add(mesh);
+    CROSSES.push({mesh,rot:new THREE.Vector3((Math.random()-.5)*.006,(Math.random()-.5)*.007,(Math.random()-.5)*.005)});
+  }
 
   let mouseX=0,mouseY=0;
   addEventListener('mousemove',e=>{mouseX=(e.clientX/innerWidth-.5)*2;mouseY=(e.clientY/innerHeight-.5)*2});
@@ -985,33 +1037,56 @@ document.querySelectorAll('[data-magnetic]').forEach(el=>{
     if(!visible)return;
     const t=clock.getElapsedTime();
     if(prefersReduced&&t>2)return;
-    const arr=pGeo.attributes.position.array;
-    for(let i=0;i<N;i++){
-      const ix=i*3;
-      arr[ix]+=vel[ix];arr[ix+1]+=vel[ix+1];arr[ix+2]+=vel[ix+2];
-      if(Math.abs(arr[ix])>BOUND.x)vel[ix]*=-1;
-      if(Math.abs(arr[ix+1])>BOUND.y)vel[ix+1]*=-1;
-      if(Math.abs(arr[ix+2])>BOUND.z)vel[ix+2]*=-1;
+
+    const phase=(t%LOOP_DUR)/LOOP_DUR;
+    const cursorX=ECG_XMIN+phase*(ECG_XMAX-ECG_XMIN);
+    for(let i=0;i<ECG_N;i++){
+      const x=ecgX[i],dx=cursorX-x;
+      const inten=dx>=0?TRAIL_MIN+(1-TRAIL_MIN)*Math.exp(-dx/FADE_LEN):0;
+      ecgCol[i*3]=TEAL.r*inten;ecgCol[i*3+1]=TEAL.g*inten;ecgCol[i*3+2]=TEAL.b*inten;
     }
-    pGeo.attributes.position.needsUpdate=true;
-    let seg=0;
-    const L2=LINK*LINK;
-    for(let i=0;i<N&&seg<MAXSEG;i++){
-      const ix=i*3;
-      for(let j=i+1;j<N&&seg<MAXSEG;j++){
-        const jx=j*3;
-        const dx=arr[ix]-arr[jx],dy=arr[ix+1]-arr[jx+1],dz=arr[ix+2]-arr[jx+2];
-        if(dx*dx+dy*dy+dz*dz<L2){
-          const o=seg*6;
-          lPos[o]=arr[ix];lPos[o+1]=arr[ix+1];lPos[o+2]=arr[ix+2];
-          lPos[o+3]=arr[jx];lPos[o+4]=arr[jx+1];lPos[o+5]=arr[jx+2];
-          seg++;
+    ecgGeo.attributes.color.needsUpdate=true;
+    const dotY=ECG_BASE+ecgY(cursorX)*ECG_AMP;
+    ecgDot.position.set(cursorX,dotY,ECG_Z+.05);
+    const pulseScale=.8+Math.sin(t*10)*.08;
+    ecgDot.scale.set(pulseScale,pulseScale,1);
+
+    if(cursorX>=prevCursorX){
+      for(let k=0;k<RSPIKES.length;k++){
+        const rx=RSPIKES[k];
+        if(rx>=prevCursorX&&rx<cursorX){
+          const p=pulses[pulseCursor];pulseCursor=(pulseCursor+1)%PULSE_N;
+          p.active=true;p.start=t;
+          p.spr.position.set(rx,ECG_BASE+ecgY(rx)*ECG_AMP,ECG_Z+.02);
         }
       }
     }
-    lGeo.setDrawRange(0,seg*2);
-    lGeo.attributes.position.needsUpdate=true;
-    hub.material.opacity=.55+Math.sin(t*2.2)*.35;
+    prevCursorX=cursorX;
+    for(let i=0;i<PULSE_N;i++){
+      const p=pulses[i];
+      if(!p.active)continue;
+      const age=t-p.start;
+      if(age>PULSE_DUR){p.active=false;p.spr.material.opacity=0;continue}
+      const k=age/PULSE_DUR;
+      p.spr.material.opacity=(1-k)*.75;
+      const sc=1.4+k*2.6;
+      p.spr.scale.set(sc,sc,1);
+    }
+
+    for(let i=0;i<CLUSTER_N;i++){
+      const c=CLUSTERS[i];
+      c.g.position.x+=c.drift.x;c.g.position.y+=c.drift.y;c.g.position.z+=c.drift.z;
+      if(Math.abs(c.g.position.x)>c.bound.x)c.drift.x*=-1;
+      if(Math.abs(c.g.position.y)>c.bound.y)c.drift.y*=-1;
+      if(Math.abs(c.g.position.z)>c.bound.z)c.drift.z*=-1;
+      c.g.rotation.x+=c.rot.x;c.g.rotation.y+=c.rot.y;c.g.rotation.z+=c.rot.z;
+    }
+
+    for(let i=0;i<CROSS_N;i++){
+      const cr=CROSSES[i];
+      cr.mesh.rotation.x+=cr.rot.x;cr.mesh.rotation.y+=cr.rot.y;cr.mesh.rotation.z+=cr.rot.z;
+    }
+
     camera.position.x+=((mouseX*1.6)-camera.position.x)*.04;
     camera.position.y+=((-mouseY*1)-camera.position.y)*.04;
     camera.lookAt(0,0,0);
@@ -1071,30 +1146,6 @@ mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
   const t=document.getElementById('marquee-track');
   t.innerHTML+=t.innerHTML;
   gsap.to(t,{xPercent:-50,duration:24,ease:'none',repeat:-1});
-  document.querySelectorAll('.p-track').forEach(tr=>{
-    tr.innerHTML+=tr.innerHTML;
-    const dir=+tr.dataset.dir;
-    gsap.fromTo(tr,{xPercent:dir>0?0:-50},{xPercent:dir>0?-50:0,duration:38,ease:'none',repeat:-1});
-  });
-})();
-
-/* ========== MANIFESTO WORD REVEAL ========== */
-(function(){
-  const p=document.getElementById('manifesto-p');
-  p.querySelectorAll('.hl').forEach(hl=>{hl.innerHTML=hl.textContent.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ')});
-  p.childNodes.forEach(n=>{
-    if(n.nodeType===3&&n.textContent.trim()){
-      const frag=document.createDocumentFragment();
-      n.textContent.split(/\s+/).filter(Boolean).forEach(w=>{
-        const s=document.createElement('span');s.className='w';s.textContent=w;
-        frag.appendChild(s);frag.appendChild(document.createTextNode(' '));
-      });
-      p.replaceChild(frag,n);
-    }
-  });
-  const words=p.querySelectorAll('.w');
-  gsap.to(words,{color:(i,el)=>el.closest('.hl.teal')?'#119B84':'#232323',stagger:.6,ease:'none',
-    scrollTrigger:{trigger:'.manifesto .wrap',start:'top 70%',end:'bottom 55%',scrub:.6}});
 })();
 
 /* ========== SCROLL REVEALS ========== */
