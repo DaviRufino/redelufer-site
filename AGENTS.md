@@ -17,6 +17,6 @@
 - **Every PR links an issue** (`Fixes #n`; the gate builds its acceptance criteria from the issue a PR closes). No issue yet: open one first (what and why, two lines), then link it.
 - **`AGENTS.md`, `CLAUDE.md`, `.github/` and `.github/agent-policy.json` are the rules that judge your PRs.** Change them only in a PR of their own, never as a side effect of other work.
 - **`t3.json` sets up the worktree** (its `scripts` entries that run on worktree creation, if any). Don't commit lockfile or tooling churn the task didn't need.
-- **Verify before you say done:** run `git diff --check` and a read-through of the changed files and put a `Verification` section in the PR body: the command, and the last lines of its output.
+- **Verify before you say done, and show it.** Run `git diff --check` and a read-through of the changed files. The PR body needs a `## Verification` heading with a fenced block: the command, then the last lines of its output (the gate reads this; no section or an empty one makes the PR amber, so two reviewers). If the change is visible (pages, components, styles), also take before/after shots with `agent-browser` at 1440x900 and 390x844 and link the preview URL in the same section, one line per shot saying what it shows. Docs-only PRs just need the command and output.
 - **Keep going on your own.** Stop and mark the thread as needing Davi only for: merging, deploying, secrets or env vars, spend, messages to people outside the repo, destructive commands, or a decision the issue doesn't settle.
 <!-- END:t3-agent-rules -->
